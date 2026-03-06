@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+
+<meta charset="UTF-8">
+<title>Chat Adivinhação</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+<div class="container">
+
+<!-- ==================== -->
+<!-- ESCOLHER SERVER -->
+<!-- ==================== -->
+
+<div id="serverPage">
+
+<h2>Conectar ao servidor</h2>
+
+<input id="serverInput" placeholder="http://localhost:3000">
+
+<button onclick="salvarServer()">Conectar</button>
+
+</div>
+
+
+<!-- ==================== -->
+<!-- LOGIN -->
+<!-- ==================== -->
+
+<div id="loginPage" class="hidden">
+
+<h2>Login</h2>
+
+<input id="loginUser" placeholder="Usuário">
+<input id="loginPass" type="password" placeholder="Senha">
+
+<button onclick="login()">Entrar</button>
+
+<span class="link" onclick="abrirCadastro()">Criar conta</span>
+
+</div>
+
+
+<!-- ==================== -->
+<!-- CADASTRO -->
+<!-- ==================== -->
+
+<div id="cadastroPage" class="hidden">
+
+<h2>Cadastro</h2>
+
+<input id="cadUser" placeholder="Usuário">
+<input id="cadEmail" placeholder="Email">
+<input id="cadPass" type="password" placeholder="Senha">
+
+<button onclick="cadastro()">Cadastrar</button>
+
+<span class="link" onclick="voltarLogin()">Voltar</span>
+
+</div>
+
+
+<!-- ==================== -->
+<!-- PERFIL -->
+<!-- ==================== -->
+
+<div id="perfil" class="hidden">
+
+<div class="perfil-card">
+
+<h2>Meu Perfil</h2>
+
+<div class="perfil-foto">
+
+<img id="perfilImg">
+
+<label for="imgInput" class="btnUpload">
+Alterar Foto
+</label>
+
+<input type="file" id="imgInput" hidden>
+
+<button onclick="uploadImg()" class="btnSalvar">
+Enviar
+</button>
+
+<p class="aviso">
+⚠ A imagem será enviada para um servidor externo.  
+Nós armazenamos apenas o link da imagem.
+</p>
+
+</div>
+
+<hr>
+
+<div class="perfil-info">
+
+<p><b>Usuário</b></p>
+<span id="perfilNome"></span>
+
+<p><b>Email</b></p>
+
+<input id="perfilEmail" class="inputPerfil">
+
+<button onclick="salvarEmail()" class="btnSalvar">
+Salvar Email
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<div id="postsArea" class="hidden">
+
+<div class="postCriar">
+
+<h3>Criar Post</h3>
+
+<textarea id="postTexto" placeholder="O que você quer dizer?"></textarea>
+
+<input type="file" id="postMidia">
+
+<img id="previewMidia" class="hidden">
+
+<button onclick="criarPost()">Postar</button>
+
+</div>
+
+<hr>
+
+<div id="feedPosts"></div>
+<button id="btnTopo" onclick="window.scrollTo(0,0)" title="Voltar ao topo">↑</button>
+</div>
+
+</div>
+
+<script src="main.js"></script>
+
+</body>
+</html>
